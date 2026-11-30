@@ -144,6 +144,15 @@ textarea{resize:vertical;min-height:70px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);background:#1a2e1e;color:#fff;padding:11px 20px;border-radius:30px;font-size:13px;z-index:9999;transition:transform .3s;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:380px){.slot-grid{grid-template-columns:repeat(2,1fr)}.schips,.fr.two{grid-template-columns:1fr}}
+.upi-apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+.upi-app{display:block;text-align:center;padding:12px 6px;border-radius:12px;border:2px solid #1a5c3a;background:#fff;color:#1a5c3a;font-weight:800;font-size:15px;text-decoration:none;font-family:'Nunito',sans-serif}
+.upi-app small{display:block;font-weight:600;font-size:11px;color:#475569;margin-top:2px}
+.upi-other{display:block;text-align:center;font-size:12.5px;color:#1a5c3a;margin:4px 0 2px;text-decoration:underline}
+.upi-id-box{margin:12px 0 4px;border:2px dashed #1a5c3a;border-radius:14px;padding:12px 10px;background:#f0fdf4;text-align:center}
+.upi-id-box .lbl{font-size:12.5px;font-weight:700;color:#1a5c3a}
+.upi-id-box .vpa{font-family:monospace;font-size:24px;font-weight:800;color:#14532d;letter-spacing:.5px;margin:6px 0;word-break:break-all;user-select:all}
+.upi-id-box .cp{display:inline-block;background:#1a5c3a;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:15px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer}
+.upi-id-box .hint{font-size:11.5px;color:#475569;margin-top:6px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -272,7 +281,7 @@ textarea{resize:vertical;min-height:70px}
     <div class="info-bar">Slots are 30 min each · Max 2 patients per slot · Sundays closed / ಭಾನುವಾರ ರಜೆ</div>
     <div class="fr">
       <label>Appointment Date / ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ದಿನಾಂಕ <span class="req">*</span></label>
-      <input type="date" id="f-date" onchange="onDateChange()"/>
+      <input type="date" id="f-date" autocomplete="off" onchange="onDateChange()"/>
       <div class="ferr" id="e-date">Please select a date / ದಿನಾಂಕ ಆಯ್ಕೆ ಮಾಡಿ</div>
       <div class="sameday-alert" id="sameday-alert">
         <div class="sd-title">⚡ Same Day Booking / ಅದೇ ದಿನ ಬುಕಿಂಗ್</div>
@@ -296,16 +305,34 @@ textarea{resize:vertical;min-height:70px}
   <div class="card">
     <div class="ctitle"><span class="cicon">💳</span>Pay Advance / ಮುಂಗಡ ಪಾವತಿ</div>
 
+    <div id="resume-note" style="display:none;background:#fff7ed;border:2px solid #ea580c;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.6;color:#7c2d12">
+      <b>⚠️ Already paid? Do NOT pay again.</b> Just enter the 12-digit UTR from your UPI app below and press <b>Submit Booking</b>.<br/>
+      <b>ಈಗಾಗಲೇ ಪಾವತಿಸಿದ್ದೀರಾ? ಮತ್ತೆ ಪಾವತಿಸಬೇಡಿ.</b> ಕೆಳಗೆ 12 ಅಂಕಿಯ UTR ನಮೂದಿಸಿ <b>Submit Booking</b> ಒತ್ತಿ.<br/>
+      <span id="resume-ref" style="font-family:monospace;font-size:12px"></span><br/>
+      <a href="#" onclick="startOver();return false" style="color:#9a3412;font-size:12px">Not paid yet and want to start over? / ಹೊಸದಾಗಿ ಆರಂಭಿಸಿ</a>
+    </div>
     <div class="upi-box">
       <div class="upi-amt" id="pay-amount">₹500.xx</div>
       <div class="upi-lbl" id="pay-lbl">Pay exactly this amount · UPI only / ಇಷ್ಟೇ ಮೊತ್ತ ಪಾವತಿಸಿ</div>
       <div class="amt-why" id="amt-why"></div>
-      <a class="btn-upi" id="upi-app-btn" href="#">📲 Pay ₹500.xx in UPI app / UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ</a>
+      <div style="font-size:13px;font-weight:700;color:#1a5c3a;margin-top:10px">📲 Tap your payment app / ನಿಮ್ಮ ಪಾವತಿ ಆ್ಯಪ್ ಒತ್ತಿ</div>
+      <div class="upi-apps">
+        <a class="upi-app" data-app="gpay" href="#" onclick="markPaid()">GPay<small>Google Pay</small></a>
+        <a class="upi-app" data-app="phonepe" href="#" onclick="markPaid()">PhonePe<small>ಫೋನ್‌ಪೇ</small></a>
+        <a class="upi-app" data-app="paytm" href="#" onclick="markPaid()">Paytm<small>ಪೇಟಿಎಂ</small></a>
+        <a class="upi-app" data-app="bhim" href="#" onclick="markPaid()">BHIM<small>/ bank app</small></a>
+      </div>
+      <a class="upi-other" id="upi-app-btn" href="#" onclick="markPaid()">Other UPI app / ಬೇರೆ UPI ಆ್ಯಪ್</a>
+      <div class="upi-id-box">
+        <div class="lbl">Or pay from ANY UPI app to this UPI ID / ಯಾವುದೇ UPI ಆ್ಯಪ್‌ನಿಂದ ಈ UPI ID ಗೆ ಪಾವತಿಸಿ</div>
+        <div class="vpa" id="vpa-big">drsatishscan@upi</div>
+        <button type="button" class="cp" onclick="copyUPI();markPaid()">📋 Copy UPI ID / ನಕಲಿಸಿ</button>
+        <div class="hint">Open your app → "Pay to UPI ID" → paste → amount <b class="adv-amt">₹500.xx</b> → pay.<br/>ಆ್ಯಪ್ ತೆರೆಯಿರಿ → "UPI ID ಗೆ ಪಾವತಿ" → ಅಂಟಿಸಿ → ಮೊತ್ತ <b class="adv-amt">₹500.xx</b> → ಪಾವತಿಸಿ.</div>
+      </div>
       <div class="fallback">
         <div class="fb-title">If the button does not open your app / ಆ್ಯಪ್ ತೆರೆಯದಿದ್ದರೆ:</div>
-        <div class="fb-row"><span>1. Copy our UPI ID / UPI ID ನಕಲಿಸಿ</span><button type="button" class="fb-btn" onclick="copyUPI()">📋 drsatishscan@upi</button></div>
-        <div class="fb-row"><span>2. Copy the exact amount / ಮೊತ್ತ ನಕಲಿಸಿ</span><button type="button" class="fb-btn" id="copy-amt-btn" onclick="copyAmount()">📋 500.xx</button></div>
-        <div class="fb-row"><span>3. Or save the QR and scan it from your UPI app's gallery / QR ಉಳಿಸಿ, UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ಗ್ಯಾಲರಿಯಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</span><button type="button" class="fb-btn" onclick="downloadQR()">⬇ Save QR</button></div>
+        <div class="fb-row"><span>Copy the exact amount / ಮೊತ್ತ ನಕಲಿಸಿ</span><button type="button" class="fb-btn" id="copy-amt-btn" onclick="copyAmount();markPaid()">📋 500.xx</button></div>
+        <div class="fb-row"><span>Or save the QR and scan it from your UPI app's gallery / QR ಉಳಿಸಿ, UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ಗ್ಯಾಲರಿಯಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</span><button type="button" class="fb-btn" onclick="downloadQR();markPaid()">⬇ Save QR</button></div>
         <div class="fb-note">In your UPI app: "Pay to UPI ID" → paste the UPI ID → paste the exact amount shown above.<br/>UPI ಆ್ಯಪ್: "UPI ID ಗೆ ಪಾವತಿಸಿ" → UPI ID ಅಂಟಿಸಿ → ಮೊತ್ತ ಅಂಟಿಸಿ (ಪೈಸೆ ಸೇರಿಸಿ).</div>
       </div>
       <div id="qr-wrap"></div>
@@ -314,7 +341,7 @@ textarea{resize:vertical;min-height:70px}
     <div class="pay-steps">
       <div class="pstep"><div class="pnum">1</div><div>Pay the <strong>exact amount shown above</strong> (not ₹500) / ಮೇಲೆ ತೋರಿಸಿದ <strong>ನಿಖರ ಮೊತ್ತ</strong> ಪಾವತಿಸಿ.</div></div>
       <div class="pstep"><div class="pnum">2</div><div>Open the payment in your UPI app and copy the <strong>12-digit UTR number</strong> / ಪಾವತಿಯಲ್ಲಿರುವ <strong>12 ಅಂಕಿಯ UTR</strong> ಸಂಖ್ಯೆ ನಕಲಿಸಿ.</div></div>
-      <div class="pstep"><div class="pnum">3</div><div>Enter UTR and payment time below, then submit / ಕೆಳಗೆ ನಮೂದಿಸಿ ಸಲ್ಲಿಸಿ.</div></div>
+      <div class="pstep"><div class="pnum">3</div><div>Enter the UTR below and submit — no need to enter the time / ಕೆಳಗೆ UTR ನಮೂದಿಸಿ ಸಲ್ಲಿಸಿ (ಸಮಯ ಬೇಡ).</div></div>
       <div class="pstep"><div class="pnum">4</div><div>We check the payment. <strong>Token PDF on WhatsApp only after it is verified</strong> / ಪರಿಶೀಲನೆಯ ನಂತರವೇ PDF ಟೋಕನ್.</div></div>
     </div>
     <div class="fr">
@@ -329,7 +356,7 @@ textarea{resize:vertical;min-height:70px}
         ❌ Do not enter our UPI ID (drsatishscan@upi) / ನಮ್ಮ UPI ID ಹಾಕಬೇಡಿ
       </div>
     </div>
-    <div class="fr two">
+    <div class="fr two" style="display:none">
       <div>
         <label>Date of payment / ಪಾವತಿ ದಿನಾಂಕ <span class="req">*</span></label>
         <input type="date" id="f-paydate" onchange="payTimeTouched=true"/>
@@ -423,6 +450,23 @@ function amtStr(a){a=Number(a);return Math.round(a)===a?String(a):a.toFixed(2);}
 function ordinal(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 
 function upiLink(){const amt=amtStr(advanceToday());return`upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent('Dr LGK Ultrasound')}&am=${amt}&cu=INR&tn=${encodeURIComponent('Advance '+(curToken||'booking'))}`;}
+// v6.2: open the chosen app directly. A plain upi:// link goes to whichever app the phone
+// set as default — often WhatsApp. Android: intent with the app's package; iPhone: the app's own scheme.
+const UPI_APPS={gpay:{pkg:'com.google.android.apps.nbu.paisa.user',ios:'gpay://upi/pay?'},
+  phonepe:{pkg:'com.phonepe.app',ios:'phonepe://pay?'},
+  paytm:{pkg:'net.one97.paytm',ios:'paytmmp://pay?'},
+  bhim:{pkg:'in.org.npci.upiapp',ios:'upi://pay?'}};
+function upiQuery(){return upiLink().split('?')[1];}
+function appLink(app){
+  const a=UPI_APPS[app], q=upiQuery(), ua=navigator.userAgent||'';
+  if(/Android/i.test(ua)) return `intent://pay?${q}#Intent;scheme=upi;package=${a.pkg};end`;
+  if(/iPhone|iPad|iPod/i.test(ua)) return a.ios+q;
+  return 'upi://pay?'+q;
+}
+// Payment time: the moment the patient tapped to pay (kept across a page reload). No typing.
+let payAt=null;
+function markPaid(){ if(!payAt){ payAt={d:todayStr(),t:nowHM()}; savePending(); } }
+function payStamp(){ const p=payAt||{d:todayStr(),t:nowHM()}; return {d:p.d,t:p.t}; }
 function refreshAmount(){
   const amt=amtStr(advanceToday()), day=parseInt(istParts().d,10);
   document.querySelectorAll('.adv-amt').forEach(el=>el.textContent='₹'+amt);
@@ -431,18 +475,59 @@ function refreshAmount(){
   const why=document.getElementById('amt-why');
   if(why) why.innerHTML=isSameDay?`Today's token: ₹500 + today's date (${day}) = <b>₹${amt}</b>. All of it is adjusted in your scan fee. Non-refundable.<br/>ಇಂದಿನ ಟೋಕನ್: ₹500 + ಇಂದಿನ ದಿನಾಂಕ (${day}) = <b>₹${amt}</b>. ಪೂರ್ತಿ ಮೊತ್ತ ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು. ಹಿಂತಿರುಗಿಸಲಾಗದು.`
     :`₹500 + today's date (${ordinal(day)}) in paise = <b>₹${amt}</b>. The paise tell us the day you paid.<br/>₹500 + ಇಂದಿನ ದಿನಾಂಕ (${day}) ಪೈಸೆಯಲ್ಲಿ = <b>₹${amt}</b>`;
-  const btn=document.getElementById('upi-app-btn'); if(btn){btn.href=upiLink();btn.textContent=`📲 Pay ₹${amt} in UPI app / UPI ಆ್ಯಪ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ`;}
+  const btn=document.getElementById('upi-app-btn'); if(btn) btn.href=upiLink();
+  document.querySelectorAll('.upi-app').forEach(a=>a.href=appLink(a.dataset.app));
   const wrap=document.getElementById('qr-wrap');
   if(wrap&&typeof QRCode!=='undefined'){wrap.innerHTML='';qrObj=new QRCode(wrap,{text:upiLink(),width:170,height:170,colorDark:'#1a5c3a',colorLight:'#ffffff'});}
 }
 
+// ── v6.1: the phone often closes this page while the patient is inside GPay/PhonePe.
+// Keep the half-finished booking (same reference) so the patient lands back on the UTR box, not on an empty slot page.
+const PEND_KEY='lgk_pending';
+function savePending(){
+  try{ localStorage.setItem(PEND_KEY,JSON.stringify({day:todayStr(),todayMode,isSameDay,curToken,slot,scan,gender,payAt,
+    date:document.getElementById('f-date').value,other:document.getElementById('f-other').value,
+    name:document.getElementById('f-name').value,age:document.getElementById('f-age').value,phone:document.getElementById('f-phone').value,
+    address:document.getElementById('f-addr').value,email:document.getElementById('f-email').value})); }catch(e){}
+}
+function clearPending(){ try{ localStorage.removeItem(PEND_KEY); }catch(e){} }
+function startOver(){ clearPending(); location.href=location.pathname; }
+function resumePending(){
+  let p=null; try{ p=JSON.parse(localStorage.getItem(PEND_KEY)||'null'); }catch(e){}
+  if(!p||!p.curToken||!p.date) return false;
+  if(p.day!==todayStr()||p.date<todayStr()){ clearPending(); return false; }   // the amount depends on the day paid
+  const setv=(id,v)=>{const e=document.getElementById(id); if(e&&v!=null) e.value=v;};
+  setv('f-name',p.name);setv('f-age',p.age);setv('f-phone',p.phone);setv('f-addr',p.address);setv('f-email',p.email);
+  if(p.gender){ const b=[...document.querySelectorAll('.gbtn')].find(x=>(x.getAttribute('onclick')||'').indexOf("'"+p.gender+"'")>=0); if(b) selGender(p.gender,b); }
+  if(p.scan){
+    const c=[...document.querySelectorAll('.chip')].find(x=>{const tmp=document.createElement('textarea');tmp.innerHTML=x.getAttribute('onclick')||'';return tmp.value.indexOf("'"+p.scan+"'")>=0;});
+    if(c) selScan(c,p.scan);
+    else{ const o=[...document.querySelectorAll('.chip')].find(x=>(x.getAttribute('onclick')||'').indexOf('__other__')>=0); if(o) selScan(o,'__other__');
+      setv('f-other',p.other||p.scan); scan=p.scan; setv('f-scan',p.scan); }
+  }
+  todayMode=!!p.todayMode; isSameDay=!!p.isSameDay; curToken=p.curToken; slot=p.slot||''; payAt=p.payAt||null;
+  setv('f-date',p.date); setv('f-slot',slot);
+  if(todayMode){ document.getElementById('today-tag').style.display='block'; document.getElementById('today-hero').style.display='none'; }
+  refreshAmount(); showPreg();
+  document.getElementById('f-paydate').max=todayStr();
+  if(!payTimeTouched){ document.getElementById('f-paytime').value=nowHM(); document.getElementById('f-paydate').value=todayStr(); }
+  document.getElementById('resume-ref').textContent='Booking Reference: '+curToken+' · ₹'+amtStr(advanceToday());
+  document.getElementById('resume-note').style.display='block';
+  goStep(3);
+  return true;
+}
+
 window.addEventListener('load',()=>{
+  { const v=document.getElementById('vpa-big'); if(v) v.textContent=UPI_ID; }
   const fd=document.getElementById('f-date');
   fd.min=todayStr();
   fd.max=maxDateStr();
   refreshAmount();
   restoreMe();
+  const resumed=resumePending();
+  if(!resumed){ document.getElementById('f-date').value=''; document.getElementById('f-slot').value=''; }
   loadHero(); setInterval(()=>{ if(!document.hidden&&cur===1&&!todayMode) loadHero(); },120000);
+  if(resumed) return;
   if(/[?&#]today\b/.test(location.href)) setTimeout(()=>{ if(lineInfo&&lineInfo.open) startToday(); },1500);
 });
 
@@ -621,13 +706,14 @@ function goStep(n){document.getElementById('step'+cur).classList.remove('active'
 function next1(){
   if(!validate1())return;
   if(window._pickedDay){ const d=window._pickedDay; window._pickedDay=''; goStep(2); onDateChange(); return; }
-  if(!todayMode){ goStep(2); return; }
+  if(!todayMode){ goStep(2); if(document.getElementById('f-date').value&&!slot) onDateChange(); return; }
   if(!lineInfo||!lineInfo.open){ showToast('No token today right now / ಈಗ ಟೋಕನ್ ಇಲ್ಲ'); leaveToday(); return; }
   isSameDay=true; slot='TOKEN'; document.getElementById('f-date').value=todayStr();
   if(!curToken) curToken=mkToken();
   refreshAmount();
   if(!payTimeTouched){ document.getElementById('f-paytime').value=nowHM(); document.getElementById('f-paydate').value=todayStr(); }
   document.getElementById('f-paydate').max=todayStr();
+  savePending();
   goStep(3);
 }
 function next2(){
@@ -638,6 +724,7 @@ function next2(){
   refreshAmount();
   if(!payTimeTouched){ document.getElementById('f-paytime').value=nowHM(); document.getElementById('f-paydate').value=todayStr(); }
   document.getElementById('f-paydate').max=todayStr();
+  savePending();
   goStep(3);
 }
 function updStepper(){for(let i=1;i<=4;i++){const el=document.getElementById('sp'+i);el.classList.remove('active','done');if(i<cur)el.classList.add('done');else if(i===cur)el.classList.add('active');if(i<4)document.getElementById('sc'+i).style.background=i<cur?'var(--g2)':'#e5e7eb';}}
@@ -650,7 +737,7 @@ function copyText(t,msg){
   else fallbackCopy(t,done);
 }
 function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
-function copyUPI(){copyText(UPI_ID,'UPI ID copied! / UPI ID ನಕಲಿಸಲಾಗಿದೆ!');}
+function copyUPI(){ copyText(UPI_ID,'UPI ID copied! / UPI ID ನಕಲಿಸಲಾಗಿದೆ!');}
 function copyAmount(){copyText(amtStr(advanceToday()),'Amount copied: ₹'+amtStr(advanceToday())+' / ಮೊತ್ತ ನಕಲಿಸಲಾಗಿದೆ');}
 // Save the QR as an image (with amount + UPI ID written on it) — scan it from the UPI app's gallery.
 function downloadQR(){
@@ -716,11 +803,7 @@ async function doSubmit(){
   if(prob){eTxn.textContent=prob;eTxn.style.display='block';document.getElementById('f-txn').classList.add('err');document.getElementById('f-txn').focus();return;}
   eTxn.style.display='none';
   const txn=raw.replace(/[\s-]/g,'');
-  const payTime=document.getElementById('f-paytime').value, payDate=document.getElementById('f-paydate').value;
-  const ep=document.getElementById('e-paytime');
-  if(!payTime||!payDate){ep.style.display='block';return;}
-  if(payDate+'T'+payTime>todayStr()+'T'+nowHM()){ep.textContent='Payment date/time cannot be later than now / ಈಗಿನ ಸಮಯಕ್ಕಿಂತ ನಂತರ ಆಗಬಾರದು';ep.style.display='block';return;}
-  document.getElementById('e-paytime').style.display='none';
+  const st=payStamp(), payTime=st.t, payDate=st.d;   // when they tapped to pay (approx.), else now
   const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting… / ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ…';
   let token=curToken||mkToken();const dateStr=document.getElementById('f-date').value;
   const advance=advanceToday();
@@ -776,6 +859,7 @@ async function doSubmit(){
   document.getElementById('txn-row').textContent='UTR: '+txn;
   const msg=encodeURIComponent(`Hi Dr. Satish,\n\nAppointment booking at Dr. LGK Ultrasound Clinic.\n\nRef: ${token}\nName: ${bk.name}\nScan: ${bk.scan}\nDate: ${dfmt}\nTime: ${bk.slotDisplay}\nAdvance paid: ₹${amtStr(advance)} on ${paidStated}\nUTR: ${txn}\n\nAttaching payment screenshot. 🙏`);
   document.getElementById('wa-btn').href=`https://wa.me/${CLINIC_WA}?text=${msg}`;
+  clearPending();
   goStep(4);
 }
 function ph10(p){return String(p||'').replace(/\D/g,'').slice(-10);}
