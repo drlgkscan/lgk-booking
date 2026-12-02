@@ -361,87 +361,6 @@ input,textarea{background:#fbfaff;border-color:#ddd6fe}
 /* v7.3: clinic logo in a white badge */
 .hdr-mark{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(245,158,11,.85),0 8px 22px rgba(0,0,0,.25);margin:0 auto 10px;padding:8px}
 .hdr-mark img{width:100%;height:100%;object-fit:contain;display:block}
-/* v7.4: month-style calendar, advance-booking card, timings, ask-before-fill */
-.future-card{border:2px solid #c7d2fe}
-.fc-title{font-size:18px;font-weight:800;color:var(--g1);text-align:center}
-.fc-kn{font-size:14px;font-weight:700;color:#4338ca;text-align:center;margin-top:2px}
-.fc-sub{font-size:13px;color:#475569;text-align:center;line-height:1.5;margin:8px 0 12px}
-.cal-mo{font-weight:800;color:#1e1b4b;font-size:15px;margin:10px 2px 6px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.cal .h{font-size:11.5px;font-weight:800;color:#64748b;text-align:center;padding:2px 0}
-.cal .h.sun{color:#dc2626}
-.cal .c{border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:10px;min-height:50px;text-align:center;cursor:pointer;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;user-select:none;font-family:'Nunito',sans-serif;color:#14532d}
-.cal .c .n{font-size:19px;font-weight:800;line-height:1.1}
-.cal .c .t{font-size:9.5px;font-weight:700;line-height:1.1}
-.cal .c.today{border-color:#f59e0b;background:#fffbeb;color:#78350f}
-.cal .c.off{border-color:#fee2e2;background:#fef2f2;color:#fca5a5;cursor:not-allowed}
-.cal .c.empty{border:0;background:none;cursor:default}
-.cal .c.sel{background:var(--g1);border-color:var(--g1);color:#fff}
-.cal-legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:11.5px;color:#475569;margin-top:10px}
-.cal-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid}
-.timings{margin-top:12px;border-top:1px dashed #c7d2fe;padding-top:10px}
-.timings summary{cursor:pointer;font-weight:800;color:var(--g1);font-size:15px;text-align:center}
-.tm-box{font-size:13.5px;line-height:1.6;color:#1e293b;margin-top:8px}
-.tm-slots{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.tm-slots span{background:#eef2ff;border-radius:8px;padding:3px 8px;font-weight:700;font-size:12.5px;color:#3730a3}
-.picked-banner{display:none;background:#eef2ff;border:1.5px solid #a5b4fc;color:#1e1b4b;border-radius:12px;padding:10px 12px;font-weight:800;margin-bottom:12px;text-align:center}
-.picked-banner a{color:#4338ca;font-weight:700}
-.me-card{display:none;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:center}
-.me-card .q{font-weight:800;color:#78350f;font-size:15px}
-.me-card .btns{display:flex;gap:8px;margin-top:10px}
-.me-card button{flex:1;border:0;border-radius:10px;padding:11px 6px;font-weight:800;font-size:14px;cursor:pointer;font-family:'Nunito',sans-serif}
-.me-card .yes{background:#4338ca;color:#fff}.me-card .no{background:#fff;color:#78350f;border:1.5px solid #fcd34d}
-.dsel-line{font-size:16px!important}
-/* v7.4: first screen = clear choice: TODAY (token) or ANOTHER DAY (advance booking) */
-#today-hero{display:none!important}
-#chooser{display:none;margin-bottom:14px}
-body.m-choose #chooser{display:block}
-body.m-choose .stepper,body.m-choose .panel,body.m-choose #future-card{display:none!important}
-body.m-future .stepper,body.m-future .panel,body.m-future #chooser{display:none!important}
-body.m-future #future-card{display:block!important}
-body.m-form #chooser,body.m-form #future-card{display:none!important}
-.ch-q{text-align:center;font-weight:800;color:#1e1b4b;font-size:18px;margin:4px 0 12px}
-.ch-btn{display:block;width:100%;border:0;border-radius:18px;padding:18px 16px;margin-bottom:12px;text-align:left;cursor:pointer;color:#fff;
-  font-family:'Nunito',sans-serif;box-shadow:0 8px 22px rgba(49,46,129,.25)}
-.ch-btn .ch-t{font-size:20px;font-weight:900;line-height:1.25}
-.ch-btn .ch-k{font-size:14.5px;font-weight:700;opacity:.95;margin-top:3px}
-.ch-btn .ch-s{font-size:13.5px;margin-top:9px;background:rgba(255,255,255,.18);border-radius:10px;padding:7px 10px;line-height:1.45}
-.ch-btn .ch-go{float:right;font-size:24px;font-weight:900;margin-left:8px}
-.ch-today{background:linear-gradient(135deg,#e11d48,#f97316)}
-.ch-today.off{background:linear-gradient(135deg,#64748b,#94a3b8);box-shadow:none}
-.ch-future{background:linear-gradient(135deg,#312e81,#4f46e5)}
-.ch-status{display:block;text-align:center;color:#4338ca;font-weight:800;font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px}
-.fc-back{display:inline-block;color:#4338ca;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:6px}
-/* v7.4: vibrant colours */
-body{background:
-  radial-gradient(700px 380px at 0% 8%,rgba(251,146,60,.22),transparent 70%),
-  radial-gradient(700px 380px at 100% 20%,rgba(168,85,247,.20),transparent 70%),
-  radial-gradient(700px 420px at 0% 70%,rgba(34,211,238,.18),transparent 70%),
-  radial-gradient(700px 420px at 100% 95%,rgba(52,211,153,.18),transparent 70%),#fffaf0!important}
-.ch-today{background:linear-gradient(120deg,#e11d48 0%,#f97316 55%,#f59e0b 100%)}
-.ch-future{background:linear-gradient(120deg,#4338ca 0%,#7c3aed 55%,#0891b2 100%)}
-.ch-btn{box-shadow:0 10px 26px rgba(124,58,237,.28)}
-.ch-q{background:linear-gradient(90deg,#e11d48,#7c3aed,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.future-card{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#f97316,#a855f7,#06b6d4) border-box}
-.fc-title{background:linear-gradient(90deg,#7c3aed,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cal .c{background:#dcfce7;border-color:#4ade80;color:#14532d}
-.cal .c.today{background:#fef3c7;border-color:#f59e0b;color:#7c2d12}
-.cal .c.off{background:#ffe4e6;border-color:#fda4af;color:#e11d48}
-.cal .c.sel{background:linear-gradient(135deg,#7c3aed,#4338ca);border-color:#4338ca;color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.4)}
-.tm-slots span{background:linear-gradient(135deg,#e0e7ff,#fae8ff);color:#5b21b6}
-.picked-banner{background:linear-gradient(120deg,#ede9fe,#cffafe);border-color:#a78bfa}
-/* v7.4: same-day "when will you come?" */
-.come-box{display:none;background:linear-gradient(120deg,#fff1f2,#fff7ed);border:2px solid #fb923c;border-radius:16px;padding:14px;margin-bottom:12px}
-.come-box h3{font-size:16px;font-weight:900;color:#9a3412;margin-bottom:2px}
-.come-box .kn{font-size:13px;color:#9a3412;font-weight:700;margin-bottom:10px}
-.come-opt{display:block;width:100%;text-align:left;border:2px solid #fed7aa;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;
-  font-family:'Nunito',sans-serif;font-size:14.5px;font-weight:800;color:#7c2d12;cursor:pointer}
-.come-opt.sel{border-color:#ea580c;background:#ffedd5;box-shadow:0 0 0 3px rgba(234,88,12,.15)}
-.come-times{display:none;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
-.come-times span{border:1.5px solid #fdba74;background:#fff;border-radius:10px;padding:7px 10px;font-weight:800;font-size:13.5px;color:#9a3412;cursor:pointer}
-.come-times span.sel{background:#ea580c;border-color:#ea580c;color:#fff}
-.come-note{font-size:12.5px;color:#7c2d12;line-height:1.5}
 </style>
 </head>
 <body>
@@ -471,47 +390,9 @@ body{background:
 
 <div class="hero" id="today-hero"><div class="sub">Checking today's line… / ಇಂದಿನ ಸಾಲು ನೋಡಲಾಗುತ್ತಿದೆ…</div></div>
 
-<div id="chooser">
-  <div class="ch-q">What do you want to do? / ನಿಮಗೆ ಏನು ಬೇಕು?</div>
-  <button type="button" class="ch-btn ch-today" id="ch-today" onclick="chooseToday()">
-    <span class="ch-go">›</span>
-    <div class="ch-t">🎟 TODAY — take a token, skip the queue</div>
-    <div class="ch-k">ಇಂದು — ಟೋಕನ್ ಪಡೆಯಿರಿ, ಸಾಲಿನಲ್ಲಿ ನಿಲ್ಲಬೇಕಿಲ್ಲ</div>
-    <div class="ch-s" id="ch-today-sub">Checking today's line… / ಇಂದಿನ ಸಾಲು ನೋಡಲಾಗುತ್ತಿದೆ…</div>
-  </button>
-  <button type="button" class="ch-btn ch-future" onclick="chooseFuture()">
-    <span class="ch-go">›</span>
-    <div class="ch-t">📅 ANOTHER DAY — advance booking</div>
-    <div class="ch-k">ಬೇರೆ ದಿನ — ಮುಂಗಡ ಬುಕಿಂಗ್</div>
-    <div class="ch-s">Any day in the next 30 days · choose your day and time · advance <b>₹<span class="fut-amt">500.dd</span></b> (₹500 + today's date in paise), adjusted in your scan fee<br/>ಮುಂದಿನ 30 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ದಿನ · ದಿನ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆ · ಮುಂಗಡ ₹<span class="fut-amt">500.dd</span></div>
-  </button>
-  <a class="ch-status" onclick="chooseStatus()">🔎 Already booked? Check status / ಬುಕಿಂಗ್ ಸ್ಥಿತಿ ನೋಡಿ</a>
-</div>
-
-<div class="card future-card" id="future-card">
-  <span class="fc-back" onclick="setMode('choose')">← Back / ಹಿಂದೆ</span>
-  <div class="fc-title">📅 Book any day in the next 30 days</div>
-  <div class="fc-kn">ಮುಂದಿನ 30 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ದಿನಕ್ಕೆ ಮುಂಗಡ ಬುಕಿಂಗ್</div>
-  <div class="fc-sub">Tap a green day → fill your details → choose a time → pay the advance <b>₹<span class="fut-amt">500.dd</span></b> (₹500 + today's date in paise; all of it adjusted in your scan fee).<br/>
-    ಹಸಿರು ದಿನ ಒತ್ತಿ → ವಿವರ ತುಂಬಿ → ಸಮಯ ಆಯ್ಕೆ ಮಾಡಿ → ಮುಂಗಡ ₹<span class="fut-amt">500.dd</span> ಪಾವತಿಸಿ (ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು).</div>
-  <div id="cal-front"></div>
-  <div class="cal-legend"><span><i style="background:#f0fdf4;border-color:#86efac"></i>Open / ಲಭ್ಯ</span><span><i style="background:#fffbeb;border-color:#f59e0b"></i>Today / ಇಂದು</span><span><i style="background:#fef2f2;border-color:#fecaca"></i>Sunday closed / ಭಾನುವಾರ ರಜೆ</span></div>
-  <details class="timings" id="timings"><summary>🕘 See timings / ಸಮಯ ನೋಡಿ</summary><div class="tm-box" id="tm-box"></div></details>
-</div>
-
 <!-- STEP 1 -->
 <div class="panel active" id="step1">
-  <div class="picked-banner" id="picked-banner"></div>
-  <div class="me-card" id="me-card"></div>
-  <div class="today-tag" id="today-tag">🎟 Booking TODAY'S TOKEN / ಇಂದಿನ ಟೋಕನ್ ಬುಕಿಂಗ್ · <a href="#" onclick="leaveToday();setMode('future');return false" style="color:#1e1b4b">book another day instead</a></div>
-  <div class="come-box" id="come-box">
-    <h3>🕘 When will you come? / ಯಾವಾಗ ಬರುವಿರಿ?</h3>
-    <div class="kn">Your turn is worked out from the patients already in today's line.</div>
-    <button type="button" class="come-opt sel" id="come-turn" onclick="pickCome('')"></button>
-    <button type="button" class="come-opt" id="come-later" onclick="showLater()">⏰ Later — I'll choose my time / ನಂತರ — ನಾನೇ ಸಮಯ ಆಯ್ಕೆ ಮಾಡುತ್ತೇನೆ</button>
-    <div class="come-times" id="come-times"></div>
-    <div class="come-note" id="come-note"></div>
-  </div>
+  <div class="today-tag" id="today-tag">🎟 Booking TODAY'S TOKEN / ಇಂದಿನ ಟೋಕನ್ ಬುಕಿಂಗ್ · <a href="#" onclick="leaveToday();return false" style="color:#1e1b4b">book another day instead</a></div>
   <details class="card" style="padding:14px 18px">
     <summary style="cursor:pointer;font-weight:700;color:var(--g1)">🔎 Already booked? Check status / ಬುಕಿಂಗ್ ಸ್ಥಿತಿ ನೋಡಿ</summary>
     <div class="fr two" style="margin-top:12px">
@@ -614,8 +495,8 @@ body{background:
     <div class="fr">
       <label>1. Choose the day / ದಿನ ಆಯ್ಕೆ ಮಾಡಿ <span class="req">*</span></label>
       <input type="hidden" id="f-date"/>
-      <div id="date-grid"></div>
-      <div class="cal-legend"><span><i style="background:#f0fdf4;border-color:#86efac"></i>Open / ಲಭ್ಯ</span><span><i style="background:#fffbeb;border-color:#f59e0b"></i>Today / ಇಂದು</span><span><i style="background:#fef2f2;border-color:#fecaca"></i>Sunday closed / ಭಾನುವಾರ ರಜೆ</span></div>
+      <div class="dgrid" id="date-grid"></div>
+      <button type="button" class="dmore" id="date-more" onclick="showAllDates()">Show more dates ↓ / ಇನ್ನಷ್ಟು ದಿನಗಳು</button>
       <div class="dsel-line" id="date-sel-line"></div>
       <div class="ferr" id="e-date">Please select a date / ದಿನಾಂಕ ಆಯ್ಕೆ ಮಾಡಿ</div>
       <div class="sameday-alert" id="sameday-alert">
@@ -884,7 +765,7 @@ function refreshAmount(){
 // Keep the half-finished booking (same reference) so the patient lands back on the UTR box, not on an empty slot page.
 const PEND_KEY='lgk_pending';
 function savePending(){
-  try{ localStorage.setItem(PEND_KEY,JSON.stringify({day:todayStr(),todayMode,isSameDay,curToken,slot,scan,gender,payAt,comeAt,
+  try{ localStorage.setItem(PEND_KEY,JSON.stringify({day:todayStr(),todayMode,isSameDay,curToken,slot,scan,gender,payAt,
     date:document.getElementById('f-date').value,other:document.getElementById('f-other').value,
     name:document.getElementById('f-name').value,age:document.getElementById('f-age').value,phone:document.getElementById('f-phone').value,
     address:document.getElementById('f-addr').value,email:document.getElementById('f-email').value})); }catch(e){}
@@ -904,9 +785,9 @@ function resumePending(){
     else{ const o=[...document.querySelectorAll('.chip')].find(x=>(x.getAttribute('onclick')||'').indexOf('__other__')>=0); if(o) selScan(o,'__other__');
       setv('f-other',p.other||p.scan); scan=p.scan; setv('f-scan',p.scan); }
   }
-  todayMode=!!p.todayMode; isSameDay=!!p.isSameDay; curToken=p.curToken; slot=p.slot||''; payAt=p.payAt||null; comeAt=p.comeAt||'';
+  todayMode=!!p.todayMode; isSameDay=!!p.isSameDay; curToken=p.curToken; slot=p.slot||''; payAt=p.payAt||null;
   setv('f-date',p.date); setv('f-slot',slot);
-  if(todayMode){ document.getElementById('today-tag').style.display='block'; document.getElementById('today-hero').style.display='none'; const fc=document.getElementById('future-card'); if(fc) fc.style.display='none'; }
+  if(todayMode){ document.getElementById('today-tag').style.display='block'; document.getElementById('today-hero').style.display='none'; }
   refreshAmount(); showPreg();
   document.getElementById('f-paydate').max=todayStr();
   if(!payTimeTouched){ document.getElementById('f-paytime').value=nowHM(); document.getElementById('f-paydate').value=todayStr(); }
@@ -927,20 +808,18 @@ window.addEventListener('load',()=>{
   refreshAmount();
   restoreMe();
   const resumed=resumePending();
-  document.body.classList.add(resumed?'m-form':'m-choose'); fillFutAmt();
-  if(resumed){ const mc=document.getElementById('me-card'); if(mc) mc.style.display='none'; }
   if(!resumed){ document.getElementById('f-date').value=''; document.getElementById('f-slot').value=''; }
   markDate();
   loadHero(); setInterval(()=>{ if(!document.hidden&&cur===1&&!todayMode) loadHero(); },120000);
   if(resumed) return;
-  if(/[?&#]today\b/.test(location.href)) setTimeout(()=>{ if(lineInfo&&lineInfo.open){ setMode('form'); startToday(); } },1500);
+  if(/[?&#]today\b/.test(location.href)) setTimeout(()=>{ if(lineInfo&&lineInfo.open) startToday(); },1500);
 });
 
 // ── v6: TODAY'S TOKEN, at the top of the page (shows the expected time, never a number) ──
 function loadHero(){
   const h=document.getElementById('today-hero');
   fetch(SCRIPT_URL+'?action=lineInfo&t='+Date.now()).then(r=>r.json()).then(li=>{
-    lineInfo=li; renderDates(); updateChooser(li); renderCome();
+    lineInfo=li;
     if(!li||li.open===undefined){h.style.display='none';return;}
     if(!li.open){
       h.className='hero closed';
@@ -969,47 +848,28 @@ function loadHero(){
       💳 Pay ₹${esc(li.sameDayAdvance||'')} now — all of it goes into your scan fee (non-refundable).</div>
       <button class="go" onclick="startToday()">Book today's token → / ಇಂದಿನ ಟೋಕನ್ ಪಡೆಯಿರಿ</button>
       <span class="other" onclick="document.getElementById('step1').scrollIntoView({behavior:'smooth'})">or book another day ↓ / ಬೇರೆ ದಿನಕ್ಕೆ</span>`;
-  }).catch(()=>{h.style.display='none'; updateChooser(null);});
+  }).catch(()=>{h.style.display='none';});
 }
 function startToday(){
   todayMode=true; isSameDay=true;
   const fd=document.getElementById('f-date'); fd.value=todayStr();
   document.getElementById('today-tag').style.display='block';
   document.getElementById('today-hero').style.display='none';
-  { const fc=document.getElementById('future-card'); if(fc) fc.style.display='none'; }
   slot='TOKEN'; document.getElementById('f-slot').value='TOKEN';
-  refreshAmount(); checkDuplicate(); markDate(); renderCome();
+  refreshAmount(); checkDuplicate(); markDate();
   document.getElementById('step1').scrollIntoView({behavior:'smooth'});
 }
 function leaveToday(){
-  todayMode=false; isSameDay=false; slot=''; comeAt=''; { const cb=document.getElementById('come-box'); if(cb) cb.style.display='none'; }
+  todayMode=false; isSameDay=false; slot='';
   document.getElementById('f-date').value=''; document.getElementById('f-slot').value='';
   document.getElementById('today-tag').style.display='none';
   document.getElementById('today-hero').style.display='block';
-  { const fc=document.getElementById('future-card'); if(fc) fc.style.display='block'; }
   refreshAmount(); checkDuplicate(); markDate();
 }
 function pickTomorrow(d){ document.getElementById('step1').scrollIntoView({behavior:'smooth'}); document.getElementById('f-date').value=d; window._pickedDay=d; markDate(); }
 // Remember the patient's details on this phone (two taps next time)
 function rememberMe(){ try{ localStorage.setItem('lgk_me',JSON.stringify({name:bk.name,age:bk.age,gender:bk.gender,phone:bk.phone,address:bk.address,email:bk.email||''})); }catch(e){} }
-// v7.4: never fill silently (the next person on a shared phone/PC would see the previous patient). Ask first.
 function restoreMe(){
-  const card=document.getElementById('me-card'); if(!card) return;
-  let m=null; try{ m=JSON.parse(localStorage.getItem('lgk_me')||'null'); }catch(e){}
-  if(!m||!m.name){ card.style.display='none'; return; }
-  const first=String(m.name).trim().split(/\s+/)[0]||'';
-  const ph=String(m.phone||''); const tail=ph.length>=2?ph.slice(-2):'';
-  card.innerHTML=`<div class="q">Booking again for ${esc(first)}${tail?` (phone ending ${esc(tail)})`:''}?</div>
-    <div style="font-size:13px;color:#92400e">ಮತ್ತೆ ${esc(first)} ಅವರಿಗೇ ಬುಕಿಂಗ್?</div>
-    <div class="btns"><button class="yes" type="button" onclick="useMe()">Yes, use saved details<br/><span style="font-size:12px;font-weight:600">ಹೌದು</span></button>
-    <button class="no" type="button" onclick="forgetMe()">No, someone else<br/><span style="font-size:12px;font-weight:600">ಬೇರೆಯವರು</span></button></div>
-    <div style="font-size:11.5px;color:#92400e;margin-top:8px">"No" removes the saved details from this phone. / "ಬೇರೆಯವರು" ಒತ್ತಿದರೆ ಉಳಿಸಿದ ವಿವರ ಅಳಿಸಲಾಗುತ್ತದೆ.</div>`;
-  card.style.display='block';
-}
-function forgetMe(){ try{ localStorage.removeItem('lgk_me'); }catch(e){} const c=document.getElementById('me-card'); if(c) c.style.display='none';
-  ['f-name','f-age','f-phone','f-addr','f-email'].forEach(id=>{const e=document.getElementById(id); if(e) e.value='';}); }
-function useMe(){
-  const c=document.getElementById('me-card'); if(c) c.style.display='none';
   try{ const m=JSON.parse(localStorage.getItem('lgk_me')||'null'); if(!m) return;
     if(m.name) document.getElementById('f-name').value=m.name;
     if(m.age) document.getElementById('f-age').value=m.age;
@@ -1048,109 +908,31 @@ function lineClosedMsg(li){
     (tm?`<button type="button" class="btn btn-p" style="margin-top:10px" onclick="pickDay('${li.tomorrow}')">Book for ${esc(tm)} →</button>`:'')+`</div>`;
 }
 function pickDay(d){const fd=document.getElementById('f-date');fd.value=d;markDate();onDateChange();}
-// ── v7.4: month-style calendar (all 31 days at once, weeks in rows, Sundays marked) ──
+// ── v7.0: tap-a-day picker (the phone calendar pop-up confused patients) ──
+let allDates=false;
 function addDays(ds,n){const t=new Date(ds+'T00:00:00');t.setDate(t.getDate()+n);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;}
-const MO_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MO_KN=['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'];
-function calHTML(front){
-  const t=todayStr(), last=maxDateStr();
-  const HD=['Mon<br>ಸೋಮ','Tue<br>ಮಂಗಳ','Wed<br>ಬುಧ','Thu<br>ಗುರು','Fri<br>ಶುಕ್ರ','Sat<br>ಶನಿ','Sun<br>ಭಾನು'];
-  let out='', ds=t;
-  while(ds<=last){
-    const d0=new Date(ds+'T00:00:00'), m=d0.getMonth();
-    out+=`<div class="cal-mo">${MO_EN[m]} ${d0.getFullYear()} · ${MO_KN[m]}</div><div class="cal">`+
-         HD.map((h,i)=>`<div class="h${i===6?' sun':''}">${h}</div>`).join('');
-    const lead=(d0.getDay()+6)%7;            // Monday-first
-    for(let i=0;i<lead;i++) out+='<div class="c empty"></div>';
-    while(ds<=last && new Date(ds+'T00:00:00').getMonth()===m){
-      const dt=new Date(ds+'T00:00:00'), isT=ds===t, sun=dt.getDay()===0||(isT&&lineInfo&&lineInfo.reason==='CLOSED_TODAY');
-      const lbl=sun?'Closed':(isT?'Today':(ds===addDays(t,1)?'Tmrw':''));
-      const act=sun?'':(front?`onclick="pickFront('${ds}')"`:`onclick="pickDay('${ds}')"`);
-      out+=`<div class="c${sun?' off':''}${isT?' today':''}" data-d="${ds}" ${act}><span class="n">${dt.getDate()}</span><span class="t">${lbl}</span></div>`;
-      ds=addDays(ds,1);
-    }
-    out+='</div>';
-  }
-  return out;
-}
 function renderDates(){
-  const g=document.getElementById('date-grid'); if(g) g.innerHTML=calHTML(false);
-  const f=document.getElementById('cal-front'); if(f) f.innerHTML=calHTML(true);
-  renderTimings();
+  const g=document.getElementById('date-grid'); if(!g) return;
+  const t=todayStr(), KN=['ಭಾನು','ಸೋಮ','ಮಂಗಳ','ಬುಧ','ಗುರು','ಶುಕ್ರ','ಶನಿ'], EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+        MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const n=allDates?31:15; let h='';
+  for(let i=0;i<n;i++){
+    const ds=addDays(t,i), dt=new Date(ds+'T00:00:00'), wd=dt.getDay(), sun=wd===0;
+    const top=i===0?'Today':(i===1?'Tmrw':EN[wd]);
+    h+=`<div class="dchip${sun?' off':''}${i===0?' today':''}" data-d="${ds}" ${sun?'':`onclick="pickDay('${ds}')"`}>`+
+       `<span class="wd">${top} · ${KN[wd]}</span><span class="dn">${dt.getDate()}</span><span class="mo">${sun?'Closed':MO[dt.getMonth()]}</span></div>`;
+  }
+  g.innerHTML=h;
+  const m=document.getElementById('date-more'); if(m) m.style.display=allDates?'none':'block';
   markDate();
 }
-function renderTimings(){
-  const b=document.getElementById('tm-box'); if(!b) return;
-  const open=(lineInfo&&lineInfo.openFromTxt)||'6:00 AM';
-  b.innerHTML=`<b>Clinic:</b> Monday – Saturday, 9:30 AM – 5:30 PM · <b>Sunday closed</b><br/>ಕ್ಲಿನಿಕ್: ಸೋಮ – ಶನಿ, ಬೆಳಿಗ್ಗೆ 9:30 – ಸಂಜೆ 5:30 · ಭಾನುವಾರ ರಜೆ<br/>
-    <b>Appointment times</b> (every 30 minutes, 2 patients each) / ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಸಮಯ:
-    <div class="tm-slots">${SLOTS.map(x=>`<span>${fmtT(x)}</span>`).join('')}</div>
-    <b>Same-day token</b> (today only): opens at ${esc(open)}, your turn time is shown at the top.<br/>ಅದೇ ದಿನದ ಟೋಕನ್: ${esc(open)} ರಿಂದ, ನಿಮ್ಮ ಸರದಿ ಸಮಯ ಮೇಲೆ ತೋರಿಸಲಾಗುತ್ತದೆ.<br/>
-    <span style="color:#64748b">You choose the exact time after filling your details. / ವಿವರ ತುಂಬಿದ ನಂತರ ಸಮಯ ಆಯ್ಕೆ ಮಾಡುವಿರಿ.</span>`;
-}
-// v7.4: same-day — come at the estimated turn, or LATER (never earlier: patients ahead are already in the line)
-let comeAt='';
-function hmMin(t){const m=/^(\d{1,2}):(\d{2})/.exec(String(t||''));return m?(+m[1])*60+(+m[2]):null;}
-function minHm(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
-function renderCome(){
-  const box=document.getElementById('come-box'); if(!box) return;
-  if(!todayMode||!lineInfo||!lineInfo.eta){ box.style.display='none'; return; }
-  box.style.display='block';
-  const e=lineInfo.eta;
-  document.getElementById('come-turn').innerHTML=`✅ At my turn — about <b>${esc(e.fromTxt)}</b> (${esc(e.fromTxt)} – ${esc(e.toTxt)})<br/><span style="font-weight:700;font-size:13px">ನನ್ನ ಸರದಿಗೆ — ಸುಮಾರು ${esc(e.fromTxt)}</span>`;
-  const est=hmMin(e.from), cut=hmMin(lineInfo.cutoff)||hmMin('19:30'); let h='';
-  for(let m=Math.ceil((est+1)/15)*15; m<=cut && m<=est+6*60; m+=15){ const t=minHm(m); h+=`<span data-t="${t}" class="${comeAt===t?'sel':''}" onclick="pickCome('${t}')">${fmtT(t)}</span>`; }
-  const ct=document.getElementById('come-times'); ct.innerHTML=h||'<span style="cursor:default">No later time today / ಇಂದು ನಂತರದ ಸಮಯವಿಲ್ಲ</span>';
-  document.getElementById('come-turn').classList.toggle('sel',!comeAt);
-  document.getElementById('come-later').classList.toggle('sel',!!comeAt);
-  document.getElementById('come-note').innerHTML=`Earlier than <b>${esc(e.fromTxt)}</b> is not possible today — patients ahead of you are already in the line.<br/>
-    ${esc(e.fromTxt)} ಕ್ಕಿಂತ ಮೊದಲು ಸಾಧ್ಯವಿಲ್ಲ — ನಿಮಗಿಂತ ಮುಂದೆ ರೋಗಿಗಳು ಸಾಲಿನಲ್ಲಿದ್ದಾರೆ.<br/>
-    ${comeAt?`You chose <b>${esc(fmtT(comeAt))}</b>. If the line moves past this time before you pay, your turn time is kept instead.<br/>ನೀವು ${esc(fmtT(comeAt))} ಆಯ್ಕೆ ಮಾಡಿದ್ದೀರಿ.`:''}`;
-}
-function showLater(){ const ct=document.getElementById('come-times'); ct.style.display='flex'; document.getElementById('come-later').classList.add('sel'); document.getElementById('come-turn').classList.remove('sel'); }
-function pickCome(t){ comeAt=t; renderCome(); if(t) document.getElementById('come-times').style.display='flex'; else document.getElementById('come-times').style.display='none'; }
-function fillFutAmt(){ const d=parseInt(istParts().d,10), a=((ADVANCE_BASE*100+d)/100).toFixed(2); document.querySelectorAll('.fut-amt').forEach(e=>e.textContent=a); }
-function setMode(m){ document.body.classList.remove('m-choose','m-future','m-form'); document.body.classList.add('m-'+m); window.scrollTo({top:0,behavior:'smooth'}); }
-function chooseFuture(){ if(todayMode) leaveToday(); setMode('future'); }
-function chooseStatus(){ setMode('form'); const d=document.querySelector('#step1 details'); if(d){ d.open=true; setTimeout(()=>d.scrollIntoView({behavior:'smooth'}),200); } }
-function chooseToday(){
-  if(!lineInfo){ showToast('Checking today\'s line… please wait / ದಯವಿಟ್ಟು ಕಾಯಿರಿ'); return; }
-  if(!lineInfo.open){ showToast('No token today — please book another day / ಇಂದು ಟೋಕನ್ ಇಲ್ಲ, ಬೇರೆ ದಿನ ಬುಕ್ ಮಾಡಿ'); return; }
-  setMode('form'); startToday();
-}
-function updateChooser(li){
-  const b=document.getElementById('ch-today'), sub=document.getElementById('ch-today-sub'); if(!b||!sub) return;
-  if(!li||li.open===undefined){ b.classList.add('off'); sub.innerHTML='Could not check today\'s line. Please call 7204764969. / ಕರೆ ಮಾಡಿ 7204764969'; return; }
-  if(li.open){ b.classList.remove('off');
-    sub.innerHTML=`Your turn about <b>${esc(li.eta.fromTxt)}</b> · wait at home, come 20 min before · pay <b>₹${esc(li.sameDayAdvance||'')}</b> now (₹500 + today's date, in rupees; adjusted in your scan fee)<br/>ನಿಮ್ಮ ಸರದಿ ಸುಮಾರು ${esc(li.eta.fromTxt)} · ಮನೆಯಲ್ಲೇ ಕಾಯಿರಿ`; return; }
-  b.classList.add('off');
-  const est=(li.eta&&li.reason!=='CLOSED_TODAY')?`<div style="margin-top:6px;background:rgba(255,255,255,.22);border-radius:8px;padding:5px 8px">🕘 Next token would be for about <b>${esc(li.eta.fromTxt)}</b> (from the patients already registered) / ಮುಂದಿನ ಟೋಕನ್ ಸುಮಾರು ${esc(li.eta.fromTxt)}</div>`:'';
-  const t={NOT_YET:`Today's tokens open at ${esc(li.openFromTxt||'6:00 AM')} — please come back then.<br/>ಇಂದಿನ ಟೋಕನ್ ${esc(li.openFromTxt||'6:00 AM')} ರಿಂದ.`+est,
-           DAY_FULL:'Today\'s tokens are full. Please book another day below.<br/>ಇಂದಿನ ಟೋಕನ್ ಮುಗಿದಿದೆ. ಬೇರೆ ದಿನ ಬುಕ್ ಮಾಡಿ.',
-           CLOSED_TODAY:'The clinic is closed today. Please book another day below.<br/>ಇಂದು ಕ್ಲಿನಿಕ್ ರಜೆ. ಬೇರೆ ದಿನ ಬುಕ್ ಮಾಡಿ.',
-           OFF_TODAY:'No online tokens today. Please book another day below.<br/>ಇಂದು ಆನ್‌ಲೈನ್ ಟೋಕನ್ ಇಲ್ಲ.'+est}[li.reason]||'No token right now. Please book another day below.<br/>ಈಗ ಟೋಕನ್ ಇಲ್ಲ.';
-  sub.innerHTML=t;
-}
-function niceDay(v){return new Date(v+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});}
-function pickFront(d){
-  if(todayMode) leaveToday();
-  document.body.classList.remove('m-choose','m-future'); document.body.classList.add('m-form');
-  document.getElementById('f-date').value=d; window._pickedDay=d; markDate();
-  const pb=document.getElementById('picked-banner');           // land just below the sticky step bar
-  window.scrollTo({top:pb.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});
-}
-function clearPicked(){ document.getElementById('f-date').value=''; window._pickedDay=''; slot=''; document.getElementById('f-slot').value=''; markDate(); setMode('future'); }
+function showAllDates(){allDates=true;renderDates();}
 function markDate(){
   const v=(document.getElementById('f-date')||{}).value||'';
-  document.querySelectorAll('.cal .c[data-d]').forEach(c=>c.classList.toggle('sel',c.dataset.d===v));
+  if(v&&!allDates&&v>addDays(todayStr(),14)){allDates=true;renderDates();return;}
+  document.querySelectorAll('.dchip').forEach(c=>c.classList.toggle('sel',c.dataset.d===v));
   const l=document.getElementById('date-sel-line');
-  if(l) l.textContent=v?('✅ '+niceDay(v)+(v===todayStr()?' (today)':'')):'';
-  const pb=document.getElementById('picked-banner');
-  if(pb){
-    if(v&&!todayMode&&cur===1){ pb.style.display='block';
-      pb.innerHTML=`📅 Day chosen: ${esc(niceDay(v))}<br/><span style="font-weight:600;font-size:13px">Fill your details below, then pick the time. / ವಿವರ ತುಂಬಿ, ನಂತರ ಸಮಯ ಆಯ್ಕೆ ಮಾಡಿ · <a href="#" onclick="clearPicked();return false">change day</a></span>`; }
-    else pb.style.display='none';
-  }
+  if(l) l.textContent=v?('Selected: '+new Date(v+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+(v===todayStr()?' (today)':'')):'';
 }
 function loadLine(){
   const sec=document.getElementById('slots-section');
@@ -1235,7 +1017,7 @@ function validate2(){
   return ok;
 }
 
-function goStep(n){document.getElementById('step'+cur).classList.remove('active');cur=n;{const h=document.getElementById('today-hero');if(h)h.style.display=(n===1&&!todayMode)?'block':'none';const fc=document.getElementById('future-card');if(fc)fc.style.display=(n===1&&!todayMode)?'block':'none';}document.getElementById('step'+n).classList.add('active');updStepper();window.scrollTo({top:0,behavior:'smooth'});}
+function goStep(n){document.getElementById('step'+cur).classList.remove('active');cur=n;{const h=document.getElementById('today-hero');if(h)h.style.display=(n===1&&!todayMode)?'block':'none';}document.getElementById('step'+n).classList.add('active');updStepper();window.scrollTo({top:0,behavior:'smooth'});}
 function next1(){
   if(!validate1())return;
   if(window._pickedDay){ const d=window._pickedDay; window._pickedDay=''; goStep(2); onDateChange(); return; }
@@ -1344,7 +1126,7 @@ async function doSubmit(){
   let token=curToken||mkToken();const dateStr=document.getElementById('f-date').value;
   const advance=advanceToday();
   const paidStated=payDate.split('-').reverse().join('/')+' '+payTime;
-  bk={action:'book',token,name:document.getElementById('f-name').value.trim(),age:document.getElementById('f-age').value,gender,phone:document.getElementById('f-phone').value.trim(),email:document.getElementById('f-email').value.trim(),address:document.getElementById('f-addr').value.trim(),scan,date:dateStr,slot:isSameDay?'':slot,slotDisplay:isSameDay?'':fmtT(slot),upiTxn:txn,advance,paidTimeStated:paidStated,comeAt:(isSameDay&&todayMode)?comeAt:'',sameDay:isSameDay,status:'PENDING',submittedAt:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})};
+  bk={action:'book',token,name:document.getElementById('f-name').value.trim(),age:document.getElementById('f-age').value,gender,phone:document.getElementById('f-phone').value.trim(),email:document.getElementById('f-email').value.trim(),address:document.getElementById('f-addr').value.trim(),scan,date:dateStr,slot:isSameDay?'':slot,slotDisplay:isSameDay?'':fmtT(slot),upiTxn:txn,advance,paidTimeStated:paidStated,sameDay:isSameDay,status:'PENDING',submittedAt:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})};
 
   // Readable POST (text/plain = no CORS pre-flight). If the reply cannot be read
   // (old deployment / network quirk) the booking is still sent, exactly as before.
