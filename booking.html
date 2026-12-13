@@ -1425,10 +1425,13 @@ async function doSubmit(){
   goStep(4);
 }
 function ph10(p){return String(p||'').replace(/\D/g,'').slice(-10);}
+// v7.6 (13 Dec 2026): the counter matches by the last 5 digits of the patient's UTR (the half-note key is retired)
+function u5Of(u){const d=String(u||'').replace(/\D/g,'');return d.length>=5?d.slice(-5):'';}
 function dayTokHtml(n,eta,key,st){
   return `<div style="font-size:13px">Your token in today's line / ನಿಮ್ಮ ಟೋಕನ್</div><div class="line-tok">${esc(n)}</div>`+
     (eta?`<div class="line-eta">Expected: about ${esc(eta.fromTxt)} – ${esc(eta.toTxt)}</div>`:'')+
-    (key?`<div style="margin-top:8px">Tell this key at the reception / ರಿಸೆಪ್ಷನ್‌ನಲ್ಲಿ ಈ ಕೀ ತಿಳಿಸಿ:<br/><span style="display:inline-block;background:#fff;border:3px dashed #4338ca;color:#4338ca;font-size:30px;font-weight:800;letter-spacing:8px;padding:6px 18px;border-radius:12px;margin:6px 0;font-family:monospace">${esc(key)}</span></div>`:'')+
+    (u5Of(bk&&bk.upiTxn)?`<div style="margin-top:8px">Show at the counter — last 5 digits of your payment UTR / ರಿಸೆಪ್ಷನ್‌ನಲ್ಲಿ ಈ 5 ಅಂಕಿ ತಿಳಿಸಿ:<br/><span style="display:inline-block;background:#fff;border:3px dashed #4338ca;color:#4338ca;font-size:30px;font-weight:800;letter-spacing:8px;padding:6px 18px;border-radius:12px;margin:6px 0;font-family:monospace">${esc(u5Of(bk.upiTxn))}</span></div>`
+      :'<div style="margin-top:8px;font-weight:700">At the counter, tell the LAST 5 digits of your payment UTR / ಪಾವತಿಯ UTR ನ ಕೊನೆಯ 5 ಅಂಕಿ ತಿಳಿಸಿ</div>')+
     (st==='CONFIRMED'?'<div style="font-size:13px;margin-top:4px;color:#166534;font-weight:700">✅ Payment received / ಪಾವತಿ ಬಂದಿದೆ</div>'
       :'<div style="font-size:12px;margin-top:4px">⏳ Payment being checked with the bank (automatic). / ಪಾವತಿ ಪರಿಶೀಲನೆ ನಡೆಯುತ್ತಿದೆ.</div>')+
     '<div style="font-size:11px;margin-top:6px;color:#475569">Time may vary by 30–45 min. This page updates itself every minute while it is open.</div>';
@@ -1450,7 +1453,7 @@ async function checkStatus(){
   try{
     const j=await (await fetch(SCRIPT_URL+'?action=status&phone='+ph+'&ref='+encodeURIComponent(ref))).json();
     if(!j.found){out.innerHTML='<span style="color:var(--red)">No booking found with this phone and reference. / ಬುಕಿಂಗ್ ಕಂಡುಬಂದಿಲ್ಲ.</span>';return;}
-    const keyHtml=(j.key&&!j.dayToken)?'<br/>Show this key at the reception / ರಿಸೆಪ್ಷನ್‌ನಲ್ಲಿ ಈ ಕೀ ತೋರಿಸಿ:<br/><span style="display:inline-block;background:#fff;border:3px dashed #4338ca;color:#4338ca;font-size:28px;font-weight:800;letter-spacing:8px;padding:6px 18px;border-radius:12px;margin:6px 0;font-family:monospace">'+esc(j.key)+'</span>':'';
+    const keyHtml=!j.dayToken?'<br/>At the counter, tell the <b>LAST 5 digits of the UTR</b> of your advance payment (see your UPI app history). / ರಿಸೆಪ್ಷನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಪಾವತಿಯ UTR ನ ಕೊನೆಯ 5 ಅಂಕಿ ತಿಳಿಸಿ.':'';
     const m={PENDING:['#92400e','⏳ Waiting for payment verification / ಪಾವತಿ ಪರಿಶೀಲನೆ ಬಾಕಿ'],CONFIRMED:['#166534','✅ Confirmed / ಖಚಿತವಾಗಿದೆ'+keyHtml],
              UNPAID:['#991b1b','✖ Not accepted — advance not received / ಮುಂಗಡ ಬಂದಿಲ್ಲ'],CANCELLED:['#991b1b','✖ Cancelled / ರದ್ದಾಗಿದೆ']}[j.status]||['#334155',j.status];
     out.innerHTML=`<b style="color:${m[0]}">${m[1]}</b><br/>${esc(j.scan)} · ${esc(j.date)} ${esc(j.slot)}`+(j.status==='CONFIRMED'?'<br/>Balance at the clinic: UPI only / ಉಳಿದ ಮೊತ್ತ UPI ಮೂಲಕ ಮಾತ್ರ':'')+
@@ -1501,8 +1504,8 @@ async function makeTodayPDF(b){
   let h=0;for(const ch of String(b.token))h=(h*31+ch.charCodeAt(0))>>>0;
   const pts=[[nx,ny],[nx+nw-4,ny]];for(let i=0;i<=12;i++){h=(h*1103515245+12345)>>>0;pts.push([nx+nw-4+((h>>>16)%100)/100*6,ny+i*(nh/12)]);}
   pts.push([nx,ny+nh]);doc.lines(pts.slice(1).map((p,i)=>[p[0]-pts[i][0],p[1]-pts[i][1]]),nx,ny,[1,1],'FD',true);
-  doc.setTextColor(120,90,20);doc.setFontSize(6.5);doc.text('PATIENT HALF - tell at reception',nx+3,ny+5);
-  doc.setTextColor(...G);doc.setFont('courier','bold');doc.setFontSize(30);doc.text(b.key||'-',nx+4,ny+19);
+  doc.setTextColor(120,90,20);doc.setFontSize(6.5);doc.text('SHOW AT COUNTER - UTR last 5',nx+3,ny+5);
+  doc.setTextColor(...G);doc.setFont('courier','bold');doc.setFontSize(26);doc.text(u5Of(b.upiTxn)||'-',nx+4,ny+19);
   doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(60,60,60);doc.text('Rs. '+amtStr(b.advance)+'  ADVANCE',nx+4,ny+26);
   doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.text('Ref: '+b.token,nx+4,ny+31);
   // token number
@@ -1512,7 +1515,7 @@ async function makeTodayPDF(b){
   doc.setFontSize(7.5);doc.text('about '+(b.eta?b.eta.fromTxt:''),94,ny+29,{align:'center'});
   const qr=(b.billUrl&&b.key)?await pdfQr(b.billUrl+'/bill?bk='+encodeURIComponent(b.token)+'&h='+b.key):'';
   if(qr){doc.addImage(qr,'PNG',W-M-24,ny+1,24,24,undefined,'FAST');doc.setFontSize(5.8);doc.setTextColor(110,110,110);doc.setFont('helvetica','normal');doc.text('Reception scans this',W-M-12,ny+29,{align:'center'});}
-  putKn(doc,'ಈ ಅರ್ಧ ನೋಟಿನ ಕೀ ಮತ್ತು ಟೋಕನ್ ಸಂಖ್ಯೆಯನ್ನು ಸ್ವಾಗತಕಾರರಿಗೆ ತಿಳಿಸಿ',nx,ny+nh+1,110,{sizePt:7.5,color:'#5b4510'});
+  putKn(doc,'ಈ 5 ಅಂಕಿ ಮತ್ತು ಟೋಕನ್ ಸಂಖ್ಯೆಯನ್ನು ಸ್ವಾಗತಕಾರರಿಗೆ ತಿಳಿಸಿ',nx,ny+nh+1,110,{sizePt:7.5,color:'#5b4510'});
   // details
   const dfmt=new Date(b.date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
   const rows=[['Patient',b.name],['Age / Gender',b.age+' yrs - '+b.gender],['Phone',b.phone],['Scan',b.scan],['Date',dfmt],
@@ -1537,7 +1540,7 @@ async function makeTodayPDF(b){
     y+=putKn(doc,kn,M+5,y,W-2*M-8,{sizePt:7,color:'#1e1b4b'})+1.6;});
   // footer
   doc.setTextColor(140,140,140);doc.setFont('helvetica','normal');doc.setFontSize(6.5);
-  doc.text('Come 20 minutes before your time. Time may vary by 30-45 min. The other half of this note is with the clinic.',W/2,204,{align:'center'});
+  doc.text('Come 20 minutes before your time. Time may vary by 30-45 min. Reception matches the last 5 digits of your payment UTR.',W/2,204,{align:'center'});
   return doc.output('blob');
 }
 async function downloadTodayPDF(){
