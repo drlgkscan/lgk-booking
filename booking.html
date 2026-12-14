@@ -498,7 +498,7 @@ body.m-live .stepper,body.m-live .panel,body.m-live #chooser,body.m-live #future
     <span class="ch-go">›</span>
     <div class="ch-t">📅 ANOTHER DAY — advance booking</div>
     <div class="ch-k">ಬೇರೆ ದಿನ — ಮುಂಗಡ ಬುಕಿಂಗ್</div>
-    <div class="ch-s">Any day in the next 30 days · choose your day and time · advance <b>₹<span class="fut-amt">500.dd</span></b> (₹500 + today's date in paise), adjusted in your scan fee<br/>ಮುಂದಿನ 30 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ದಿನ · ದಿನ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆ · ಮುಂಗಡ ₹<span class="fut-amt">500.dd</span></div>
+    <div class="ch-s">Any day in the next 30 days · choose your day and time · advance <b>₹<span class="fut-amt">500</span></b>, adjusted in your scan fee<br/>ಮುಂದಿನ 30 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ದಿನ · ದಿನ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆ · ಮುಂಗಡ ₹<span class="fut-amt">500</span></div>
   </button>
   <a class="ch-status" onclick="chooseStatus()">🔎 Already booked? Check status / ಬುಕಿಂಗ್ ಸ್ಥಿತಿ ನೋಡಿ</a>
   <a class="ch-live" onclick="liveOpen('')">👁 Already in the clinic's line today? See my turn / ಇಂದು ನನ್ನ ಸರದಿ ನೋಡಿ</a>
@@ -508,8 +508,8 @@ body.m-live .stepper,body.m-live .panel,body.m-live #chooser,body.m-live #future
   <span class="fc-back" onclick="setMode('choose')">← Back / ಹಿಂದೆ</span>
   <div class="fc-title">📅 Book any day in the next 30 days</div>
   <div class="fc-kn">ಮುಂದಿನ 30 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ದಿನಕ್ಕೆ ಮುಂಗಡ ಬುಕಿಂಗ್</div>
-  <div class="fc-sub">Tap a green day → fill your details → choose a time → pay the advance <b>₹<span class="fut-amt">500.dd</span></b> (₹500 + today's date in paise; all of it adjusted in your scan fee).<br/>
-    ಹಸಿರು ದಿನ ಒತ್ತಿ → ವಿವರ ತುಂಬಿ → ಸಮಯ ಆಯ್ಕೆ ಮಾಡಿ → ಮುಂಗಡ ₹<span class="fut-amt">500.dd</span> ಪಾವತಿಸಿ (ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು).</div>
+  <div class="fc-sub">Tap a green day → fill your details → choose a time → pay the advance <b>₹<span class="fut-amt">500</span></b> (all of it adjusted in your scan fee).<br/>
+    ಹಸಿರು ದಿನ ಒತ್ತಿ → ವಿವರ ತುಂಬಿ → ಸಮಯ ಆಯ್ಕೆ ಮಾಡಿ → ಮುಂಗಡ ₹<span class="fut-amt">500</span> ಪಾವತಿಸಿ (ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು).</div>
   <div id="cal-front"></div>
   <div class="cal-legend"><span><i style="background:#f0fdf4;border-color:#86efac"></i>Open / ಲಭ್ಯ</span><span><i style="background:#fffbeb;border-color:#f59e0b"></i>Today / ಇಂದು</span><span><i style="background:#fef2f2;border-color:#fecaca"></i>Sunday closed / ಭಾನುವಾರ ರಜೆ</span></div>
   <details class="timings" id="timings"><summary>🕘 See timings / ಸಮಯ ನೋಡಿ</summary><div class="tm-box" id="tm-box"></div></details>
@@ -575,6 +575,11 @@ body.m-live .stepper,body.m-live .panel,body.m-live #chooser,body.m-live #future
       <input type="tel" id="f-phone" inputmode="numeric" autocomplete="tel-national" placeholder="Your 10-digit mobile / ನಿಮ್ಮ ಮೊಬೈಲ್" maxlength="20" oninput="cleanPhone(this)" onblur="cleanPhone(this);checkDuplicate()"/>
       <div class="help-note">Enter <b>your own</b> number — we send your token here on WhatsApp.<br/>Do <b>not</b> enter the clinic's number. / <b>ನಿಮ್ಮ</b> ಸಂಖ್ಯೆ ಹಾಕಿ, ಕ್ಲಿನಿಕ್ ಸಂಖ್ಯೆ ಅಲ್ಲ.</div>
       <div class="ferr" id="e-phone">Enter valid 10-digit number / 10 ಅಂಕಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ</div>
+      <div class="dup-alert" id="dup-cancel">
+        ⚠️ <strong>Your earlier booking was cancelled by the clinic / ನಿಮ್ಮ ಹಿಂದಿನ ಬುಕಿಂಗ್ ಅನ್ನು ಕ್ಲಿನಿಕ್ ರದ್ದುಪಡಿಸಿದೆ</strong><br/>
+        Please <strong>call 7204764969</strong> and speak to the doctor before booking again. Do not pay now.<br/>
+        ಮತ್ತೆ ಬುಕ್ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು <strong>7204764969</strong> ಗೆ ಕರೆ ಮಾಡಿ ವೈದ್ಯರೊಂದಿಗೆ ಮಾತನಾಡಿ. ಈಗ ಹಣ ಪಾವತಿಸಬೇಡಿ.
+      </div>
       <div class="dup-alert" id="dup-alert">
         ⚠️ <strong>Existing booking found! / ಈಗಾಗಲೇ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಇದೆ!</strong><br/>
         This number already has an active booking. To cancel your existing booking and make a fresh one, call <strong>7204764969</strong>.<br/>
@@ -619,7 +624,7 @@ body.m-live .stepper,body.m-live .panel,body.m-live #chooser,body.m-live #future
   <div class="policy-box">
     <div class="ptitle">📋 Booking Policy / ಬುಕಿಂಗ್ ನಿಯಮಗಳು</div>
     <ul>
-      <li>Advance today: <strong class="adv-amt">₹500.xx</strong> (₹500 + today's date in paise) — <strong>non-refundable</strong>, adjusted in your scan fee / ಮುಂಗಡ <strong class="adv-amt">₹500.xx</strong> ಹಿಂತಿರುಗಿಸಲಾಗದು, ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು</li>
+      <li>Advance today: <strong class="adv-amt">₹500</strong> — <strong>non-refundable</strong>, adjusted in your scan fee / ಮುಂಗಡ <strong class="adv-amt">₹500</strong> ಹಿಂತಿರುಗಿಸಲಾಗದು, ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು</li>
       <li>Note down your <strong>Booking Reference</strong> and <strong>UTR</strong> — quote them for any query / ಬುಕಿಂಗ್ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಮತ್ತು UTR ಬರೆದಿಟ್ಟುಕೊಳ್ಳಿ</li>
       <li><strong>Booking is NOT confirmed until we verify your payment.</strong> Then you get a <strong>key</strong> (on WhatsApp and under "Check status") — show it at the reception / ಪಾವತಿ ಪರಿಶೀಲನೆಯ ನಂತರವೇ ಖಚಿತ; ನಂತರ <strong>ಕೀ</strong> ಸಿಗುತ್ತದೆ</li>
       <li><strong>Balance at the clinic: UPI only</strong> — we cannot give change / ಉಳಿದ ಮೊತ್ತ ಕ್ಲಿನಿಕ್‌ನಲ್ಲಿ <strong>UPI ಮೂಲಕ ಮಾತ್ರ</strong> — ಚಿಲ್ಲರೆ ಕೊಡಲಾಗುವುದಿಲ್ಲ</li>
@@ -674,7 +679,7 @@ body.m-live .stepper,body.m-live .panel,body.m-live #chooser,body.m-live #future
     </div>
     <div class="amt-card">
       <div class="t">PAY EXACTLY / ಇಷ್ಟೇ ಮೊತ್ತ ಪಾವತಿಸಿ</div>
-      <div class="a" id="pay-amount">₹500.xx</div>
+      <div class="a" id="pay-amount">₹500</div>
       <div class="w" id="amt-why"></div>
       <button type="button" class="cpa" id="copy-amt-btn" onclick="copyAmount();markPaid()">📋 Copy amount</button>
     </div>
@@ -713,8 +718,8 @@ body.m-live .stepper,body.m-live .panel,body.m-live #chooser,body.m-live #future
     </div></div>
 
     <div class="pstep2 s4"><div class="n">4</div><div class="b">
-      <b>Type exactly <span class="adv-amt">₹500.xx</span> and pay</b>
-      <span class="kn">ನಿಖರವಾಗಿ <span class="adv-amt">₹500.xx</span> ನಮೂದಿಸಿ ಪಾವತಿಸಿ</span>
+      <b>Type exactly <span class="adv-amt">₹500</span> and pay</b>
+      <span class="kn">ನಿಖರವಾಗಿ <span class="adv-amt">₹500</span> ನಮೂದಿಸಿ ಪಾವತಿಸಿ</span>
     </div></div>
 
     <div class="vpa-alt">
@@ -766,7 +771,7 @@ body.m-live .stepper,body.m-live .panel,body.m-live #chooser,body.m-live #future
     <div class="decl-box">
       <strong>Declaration / ಘೋಷಣೆ – Please read:</strong>
       <ol style="margin-top:7px">
-        <li>The advance <strong class="adv-amt">₹500.xx</strong> is <strong>non-refundable</strong> under any circumstances / ಮುಂಗಡ ಯಾವ ಕಾರಣಕ್ಕೂ ಹಿಂತಿರುಗಿಸಲಾಗದು</li>
+        <li>The advance <strong class="adv-amt">₹500</strong> is <strong>non-refundable</strong> under any circumstances / ಮುಂಗಡ ಯಾವ ಕಾರಣಕ್ಕೂ ಹಿಂತಿರುಗಿಸಲಾಗದು</li>
         <li>My booking is <strong>not accepted until the clinic verifies the payment</strong> / ಪಾವತಿ ಪರಿಶೀಲನೆಯವರೆಗೆ ಬುಕಿಂಗ್ ಸ್ವೀಕೃತವಲ್ಲ</li>
         <li>To cancel: call <strong>7204764969</strong> minimum 2 hours before / ರದ್ದು ಮಾಡಲು 2 ಗಂಟೆ ಮೊದಲು ಕರೆ ಮಾಡಿ</li>
         <li>No reschedule. Cancel and rebook fresh / ಮರು-ಶೆಡ್ಯೂಲ್ ಇಲ್ಲ</li>
@@ -831,9 +836,9 @@ const CLINIC_WA='917204764969';
 const CLINIC_NUMBERS=['7204764969'];
 const QUICK_PAY=false;
 const UPI_ID='drsatishscan@upi';
-const ADVANCE_BASE=500;   // advance = ₹500 + today's date in paise (paid on the 21st → ₹500.21)
+const ADVANCE_BASE=500;   // v7.7 (14 Dec 2026): flat ₹500 — the bank alerts every credit of ₹500+; the UTR identifies the patient
 const SLOTS=['09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'];
-let todayMode=false,cur=1,gender='',scan='',slot='',slotData={},bk={},isSameDay=false,hasDuplicate=false,payTimeTouched=false,curToken='',qrObj=null,lineInfo=null,statusTimer=null;
+let todayMode=false,cur=1,gender='',scan='',slot='',slotData={},bk={},isSameDay=false,hasDuplicate=false,hasCancel=false,payTimeTouched=false,curToken='',qrObj=null,lineInfo=null,statusTimer=null;
 const PREG_SCANS=['Early Pregnancy (EP)','NT Scan','Anomaly Scan','Growth Scan','Fetal Echo','Anomaly + Echo'];
 function isPreg(){return PREG_SCANS.indexOf(scan)>=0||/pregnan|obstet|\bob\b|foetal|fetal|nt scan|anomaly|growth/i.test(scan||'');}
 function showPreg(){['preg-note2','preg-note4'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=isPreg()?'block':'none';});}
@@ -843,9 +848,8 @@ function istParts(){const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolk
 function todayStr(){const p=istParts();return`${p.y}-${p.m}-${p.d}`;}
 function nowHM(){const p=istParts();return`${p.hh}:${p.mm}`;}
 function maxDateStr(){const t=new Date(todayStr()+'T00:00:00');t.setDate(t.getDate()+30);const y=t.getFullYear(),m=String(t.getMonth()+1).padStart(2,'0'),d=String(t.getDate()).padStart(2,'0');return`${y}-${m}-${d}`;}
-// v6: TODAY'S TOKEN = ₹500 + today's date in whole rupees (25th → ₹525), all of it adjusted in the scan fee.
-// Another day = ₹500 + today's date in paise (₹500.25).
-function advanceToday(){const d=parseInt(istParts().d,10);return isSameDay?ADVANCE_BASE+d:(ADVANCE_BASE*100+d)/100;}
+// v7.7: every advance (today's token or another day) is a flat ₹500.
+function advanceToday(){return ADVANCE_BASE;}
 function amtStr(a){a=Number(a);return Math.round(a)===a?String(a):a.toFixed(2);}
 function ordinal(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 
@@ -897,8 +901,8 @@ function refreshAmount(){
   const pa=document.getElementById('pay-amount'); if(pa) pa.textContent='₹'+amt;
   const ca=document.getElementById('copy-amt-btn'); if(ca) ca.textContent='📋 Copy amount '+amt+' / ಮೊತ್ತ ನಕಲಿಸಿ';
   const why=document.getElementById('amt-why');
-  if(why) why.innerHTML=isSameDay?`Today's token: ₹500 + today's date (${day}) = <b>₹${amt}</b>. All of it is adjusted in your scan fee. Non-refundable.<br/>ಇಂದಿನ ಟೋಕನ್: ₹500 + ಇಂದಿನ ದಿನಾಂಕ (${day}) = <b>₹${amt}</b>. ಪೂರ್ತಿ ಮೊತ್ತ ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು. ಹಿಂತಿರುಗಿಸಲಾಗದು.`
-    :`₹500 + today's date (${ordinal(day)}) in paise = <b>₹${amt}</b>. The paise tell us the day you paid.<br/>₹500 + ಇಂದಿನ ದಿನಾಂಕ (${day}) ಪೈಸೆಯಲ್ಲಿ = <b>₹${amt}</b>`;
+  if(why) why.innerHTML=isSameDay?`Today's token advance <b>₹${amt}</b> — all of it is adjusted in your scan fee. Non-refundable.<br/>ಇಂದಿನ ಟೋಕನ್ ಮುಂಗಡ <b>₹${amt}</b> — ಪೂರ್ತಿ ಮೊತ್ತ ಸ್ಕ್ಯಾನ್ ಶುಲ್ಕದಲ್ಲಿ ಹೊಂದಿಸಲಾಗುವುದು.`
+    :`Advance <b>₹${amt}</b> — adjusted in your scan fee. Keep the UTR (12 digits) of your payment.<br/>ಮುಂಗಡ <b>₹${amt}</b> — ಪಾವತಿಯ UTR (12 ಅಂಕಿ) ಇಟ್ಟುಕೊಳ್ಳಿ.`;
   const btn=document.getElementById('upi-app-btn'); if(btn) btn.href=upiLink();
   document.querySelectorAll('.upi-app').forEach(a=>a.href=appLink(a.dataset.app));
   document.querySelectorAll('.open-app').forEach(a=>a.href=openAppLink(a.dataset.app));
@@ -1135,7 +1139,7 @@ function renderCome(){
 }
 function showLater(){ const ct=document.getElementById('come-times'); ct.style.display='flex'; document.getElementById('come-later').classList.add('sel'); document.getElementById('come-turn').classList.remove('sel'); }
 function pickCome(t){ comeAt=t; renderCome(); if(t) document.getElementById('come-times').style.display='flex'; else document.getElementById('come-times').style.display='none'; }
-function fillFutAmt(){ const d=parseInt(istParts().d,10), a=((ADVANCE_BASE*100+d)/100).toFixed(2); document.querySelectorAll('.fut-amt').forEach(e=>e.textContent=a); }
+function fillFutAmt(){ const a=String(ADVANCE_BASE); document.querySelectorAll('.fut-amt').forEach(e=>e.textContent=a); }
 function setMode(m){ document.body.classList.remove('m-choose','m-future','m-form'); document.body.classList.add('m-'+m); window.scrollTo({top:0,behavior:'smooth'}); }
 function chooseFuture(){ if(todayMode) leaveToday(); setMode('future'); }
 function chooseStatus(){ setMode('form'); const d=document.querySelector('#step1 details'); if(d){ d.open=true; setTimeout(()=>d.scrollIntoView({behavior:'smooth'}),200); } }
@@ -1148,7 +1152,7 @@ function updateChooser(li){
   const b=document.getElementById('ch-today'), sub=document.getElementById('ch-today-sub'); if(!b||!sub) return;
   if(!li||li.open===undefined){ b.classList.add('off'); sub.innerHTML='Could not check today\'s line. Please call 7204764969. / ಕರೆ ಮಾಡಿ 7204764969'; return; }
   if(li.open){ b.classList.remove('off');
-    sub.innerHTML=`Your turn about <b>${esc(li.eta.fromTxt)}</b> · wait at home, come 20 min before · pay <b>₹${esc(li.sameDayAdvance||'')}</b> now (₹500 + today's date, in rupees; adjusted in your scan fee)<br/>ನಿಮ್ಮ ಸರದಿ ಸುಮಾರು ${esc(li.eta.fromTxt)} · ಮನೆಯಲ್ಲೇ ಕಾಯಿರಿ`; return; }
+    sub.innerHTML=`Your turn about <b>${esc(li.eta.fromTxt)}</b> · wait at home, come 20 min before · pay <b>₹${esc(li.sameDayAdvance||'')}</b> now (adjusted in your scan fee)<br/>ನಿಮ್ಮ ಸರದಿ ಸುಮಾರು ${esc(li.eta.fromTxt)} · ಮನೆಯಲ್ಲೇ ಕಾಯಿರಿ`; return; }
   b.classList.add('off');
   const est=(li.eta&&li.reason!=='CLOSED_TODAY')?`<div style="margin-top:6px;background:rgba(255,255,255,.22);border-radius:8px;padding:5px 8px">🕘 Next token would be for about <b>${esc(li.eta.fromTxt)}</b> (from the patients already registered) / ಮುಂದಿನ ಟೋಕನ್ ಸುಮಾರು ${esc(li.eta.fromTxt)}</div>`:'';
   const t={NOT_YET:`Today's tokens open at ${esc(li.openFromTxt||'6:00 AM')} — please come back then.<br/>ಇಂದಿನ ಟೋಕನ್ ${esc(li.openFromTxt||'6:00 AM')} ರಿಂದ.`+est,
@@ -1234,7 +1238,9 @@ function checkDuplicate(){
   if(phone.length!==10)return;
   hasDuplicate=false;
   document.getElementById('dup-alert').style.display='none';
+  document.getElementById('dup-cancel').style.display='none'; hasCancel=false;
   fetch(SCRIPT_URL+'?action=checkDuplicate&phone='+phone+(todayMode?'&sameDay=1':'')).then(r=>r.json()).then(data=>{
+    if(data.cancelled){hasCancel=true;document.getElementById('dup-cancel').style.display='block';return;}
     if(data.duplicate){hasDuplicate=true;document.getElementById('dup-alert').style.display='block';}
   }).catch(()=>{});
 }
@@ -1277,6 +1283,7 @@ function next1(){
 }
 function next2(){
   if(!validate2())return;
+  if(hasCancel){showToast('Please call 7204764969 first. / ಮೊದಲು 7204764969 ಗೆ ಕರೆ ಮಾಡಿ.');return;}
   if(hasDuplicate&&!isSameDay){showToast('Existing booking found. Call 7204764969. / ಬುಕಿಂಗ್ ಇದೆ, ಕರೆ ಮಾಡಿ.');return;}
   if(isSameDay&&(!lineInfo||!lineInfo.open)){showToast('No same-day token right now / ಈಗ ಟೋಕನ್ ಇಲ್ಲ');return;}
   if(!curToken) curToken=mkToken();
@@ -1309,7 +1316,7 @@ function downloadQR(){
   g.imageSmoothingEnabled=false;g.drawImage(src,90,110,340,340);
   g.fillStyle='#4338ca';g.font='bold 48px Arial';g.fillText('Rs. '+amtStr(advanceToday()),W/2,520);
   g.fillStyle='#334155';g.font='bold 22px Arial';g.fillText('UPI ID: '+UPI_ID,W/2,565);
-  g.font='18px Arial';g.fillText('Pay the exact amount (with paise)',W/2,605);
+  g.font='18px Arial';g.fillText('Pay exactly Rs. 500',W/2,605);
   g.fillText('Ref: '+(curToken||''),W/2,640);
   const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='LGK_advance_QR_'+amtStr(advanceToday())+'.png';document.body.appendChild(a);a.click();a.remove();
   showToast('QR saved / QR ಉಳಿಸಲಾಗಿದೆ');
@@ -1455,7 +1462,7 @@ async function checkStatus(){
     if(!j.found){out.innerHTML='<span style="color:var(--red)">No booking found with this phone and reference. / ಬುಕಿಂಗ್ ಕಂಡುಬಂದಿಲ್ಲ.</span>';return;}
     const keyHtml=!j.dayToken?'<br/>At the counter, tell the <b>LAST 5 digits of the UTR</b> of your advance payment (see your UPI app history). / ರಿಸೆಪ್ಷನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಪಾವತಿಯ UTR ನ ಕೊನೆಯ 5 ಅಂಕಿ ತಿಳಿಸಿ.':'';
     const m={PENDING:['#92400e','⏳ Waiting for payment verification / ಪಾವತಿ ಪರಿಶೀಲನೆ ಬಾಕಿ'],CONFIRMED:['#166534','✅ Confirmed / ಖಚಿತವಾಗಿದೆ'+keyHtml],
-             UNPAID:['#991b1b','✖ Not accepted — advance not received / ಮುಂಗಡ ಬಂದಿಲ್ಲ'],CANCELLED:['#991b1b','✖ Cancelled / ರದ್ದಾಗಿದೆ']}[j.status]||['#334155',j.status];
+             UNPAID:['#991b1b','✖ Not accepted — advance not received / ಮುಂಗಡ ಬಂದಿಲ್ಲ'],CANCELLED:['#991b1b','✖ Cancelled by the clinic — please call 7204764969 / ಕ್ಲಿನಿಕ್ ರದ್ದುಪಡಿಸಿದೆ — 7204764969 ಗೆ ಕರೆ ಮಾಡಿ']}[j.status]||['#334155',j.status];
     out.innerHTML=`<b style="color:${m[0]}">${m[1]}</b><br/>${esc(j.scan)} · ${esc(j.date)} ${esc(j.slot)}`+(j.status==='CONFIRMED'?'<br/>Balance at the clinic: UPI only / ಉಳಿದ ಮೊತ್ತ UPI ಮೂಲಕ ಮಾತ್ರ':'')+
       (j.dayToken?`<div class="line-card" style="margin-top:8px">${dayTokHtml(j.dayToken,j.eta,j.key,j.status)}</div>`:'');
   }catch(e){out.textContent='Could not check now. Call 7204764969.';}
